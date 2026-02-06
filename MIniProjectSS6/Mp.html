@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>MiniprojectSS6</title>
+</head>
+
+<body>
+    <h1>Miniproject (Thực hành JavaScript)</h1>
+
+    <script>
+        let remain = 3;
+        let fail = 0;
+
+        do {
+            let account = prompt("Tên đăng nhập").toLowerCase();
+            let password = prompt("Mật khẩu");
+
+            if (account === "admin" && password === "12345") {
+                alert("Đăng nhập thành công");
+                break;
+            }
+
+            if (account !== "admin" && password === "12345") {
+                alert("Sai tên đăng nhập");
+            } else if (account === "admin" && password !== "12345") {
+                alert("Sai mật khẩu");
+            } else {
+                alert("Sai tên đăng nhập và mật khẩu");
+            }
+
+            fail++;
+            remain = 3 - fail;
+
+            if (remain === 0) {
+                alert("Tài khoản bị khóa");
+            }
+
+        } while (remain !== 0);
+
+        let libraries = ["Toán", "Văn", "Anh"];
+        let choice;
+
+        do {
+            choice = +prompt(`
+            1. Nhập thêm lô sách mới
+            2. Hiển thị danh sách sách
+            3. Tìm kiếm sách
+            4. Cập nhật tên sách
+            5. Đảo ngược thứ tự kệ sách
+            6. Nhập kho từ nguồn khác
+            7. Thoát chương trình
+            `);
+
+            switch (choice) {
+                case 1: {
+                    let newBook = prompt("Nhập lô sách mới (cách nhau bằng dấu phẩy):");
+                    let bookList = newBook.split(",");
+                    let total = 0;
+
+                    for (let book of bookList) {
+                        let bookName = book.trim();
+                        if (bookName !== "") {
+                            libraries.push(bookName);
+                            total++;
+                        }
+                    }
+
+                    alert(`Đã thêm ${total} sách`);
+                    break;
+                }
+
+                case 2: {
+                    console.log("Danh sách sách:");
+                    for (let i = 0; i < libraries.length; i++) {
+                        console.log(`${i + 1}. ${libraries[i]}`);
+                    }
+                    break;
+                }
+
+                case 3: {
+                    let findBook = prompt("Nhập tên sách cần tìm").trim().toLowerCase();
+                    let foundIndex = -1;
+
+                    for (let i = 0; i < libraries.length; i++) {
+                        if (libraries[i].toLowerCase() === findBook) {
+                            foundIndex = i;
+                            break;
+                        }
+                    }
+
+                    if (foundIndex !== -1) {
+                        console.log(`Sách "${libraries[foundIndex]}" được tìm thấy tại vị trí ${foundIndex}`);
+                    } else {
+                        console.log("Không tìm thấy sách");
+                    }
+                    break;
+                }
+
+                case 4: {
+                    let findBook = prompt("Nhập tên sách muốn đổi").trim().toLowerCase();
+                    let index = -1;
+
+                    for (let i = 0; i < libraries.length; i++) {
+                        if (libraries[i].toLowerCase() === findBook) {
+                            index = i;
+                            break;
+                        }
+                    }
+
+                    if (index !== -1) {
+                        let newName = prompt("Nhập tên sách mới").trim();
+                        if (newName !== "") {
+                            libraries[index] = newName;
+                            alert("Đổi tên thành công");
+                        } else {
+                            alert("Tên mới không hợp lệ");
+                        }
+                    } else {
+                        alert("Không tìm thấy sách");
+                    }
+                    break;
+                }
+
+                case 5: {
+                    libraries.reverse();
+                    console.log("Kệ sách sau khi đảo ngược:");
+                    for (let i = 0; i < libraries.length; i++) {
+                        console.log(`${i + 1}. ${libraries[i]}`);
+                    }
+                    break;
+                }
+
+                case 6: {
+                    let otherSource = ["Sử", "Địa", "Sinh"];
+                    libraries = libraries.concat(otherSource);
+                    alert("Đã nhập kho từ nguồn khác");
+                    break;
+                }
+
+                case 7: {
+                    alert("Hẹn gặp lại");
+                    break;
+                }
+
+                default:
+                    alert("Lựa chọn không hợp lệ");
+            }
+
+        } while (choice !== 7);
+    </script>
+</body>
+
+</html>
